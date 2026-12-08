@@ -1,0 +1,15 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark px-3">
+  <a class="navbar-brand" routerLink="/jobs">Job Portal</a>
+
+  <div class="ms-auto d-flex align-items-center gap-3">
+    @if (!authService.isLoggedIn()) {
+      <a class="nav-link text-light d-inline" routerLink="/login">Login</a>
+      <a class="nav-link text-light d-inline" routerLink="/register">Register</a>
+    }
+
+    @if (authService.isLoggedIn()) {
+      <span class="text-light">{{ authService.email() }} ({{ authService.role() }})</span>
+      <button class="btn btn-sm btn-outline-light" (click)="logout()">Logout</button>
+    }
+  </div>
+</nav>

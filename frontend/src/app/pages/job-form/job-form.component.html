@@ -1,0 +1,47 @@
+<div class="container mt-4" style="max-width: 560px;">
+  <h2 class="mb-3">{{ jobId ? 'Edit Job' : 'Add Job' }}</h2>
+
+  @if (errorMessage()) {
+    <div class="alert alert-danger">{{ errorMessage() }}</div>
+  }
+
+  <form (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input class="form-control" name="title" [(ngModel)]="title" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" name="description" [(ngModel)]="description" required></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Requirements</label>
+      <textarea class="form-control" name="requirements" [(ngModel)]="requirements" required></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Salary Range</label>
+      <input class="form-control" name="salary_range" [(ngModel)]="salary_range" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Job Type</label>
+      <select class="form-select" name="job_type" [(ngModel)]="job_type">
+        <option value="REMOTE">Remote</option>
+        <option value="WFO">Work From Office</option>
+        <option value="HYBRID">Hybrid</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Status</label>
+      <select class="form-select" name="status" [(ngModel)]="status">
+        <option value="ACTIVE">Active</option>
+        <option value="INACTIVE">Inactive</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Posted Date</label>
+      <input class="form-control" type="date" name="posted_date" [(ngModel)]="posted_date" required />
+    </div>
+
+    <button class="btn btn-primary" type="submit">{{ jobId ? 'Update' : 'Create' }}</button>
+  </form>
+</div>

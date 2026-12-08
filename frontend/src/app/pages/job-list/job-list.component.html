@@ -1,0 +1,43 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Job Posts</h2>
+    @if (authService.role() === 'EMPLOYER') {
+      <a class="btn btn-primary" routerLink="/jobs/new">
+        + Add Job
+      </a>
+    }
+  </div>
+
+  @if (errorMessage()) {
+    <div class="alert alert-danger">{{ errorMessage() }}</div>
+  }
+
+  @for (job of jobs(); track job.job_id) {
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">{{ job.title }}</h5>
+        <h6 class="card-subtitle mb-2 text-muted">
+          {{ job.job_type }} &middot; {{ job.status }} &middot; {{ job.salary_range }}
+        </h6>
+        <p class="card-text">{{ job.description }}</p>
+        <p class="card-text"><strong>Requirements:</strong> {{ job.requirements }}</p>
+        @if (job.employer) {
+          <p class="card-text">
+            <small class="text-muted">Posted by {{ job.employer.company_name }}</small>
+          </p>
+        }
+
+        @if (authService.role() === 'EMPLOYER') {
+          <div class="d-flex gap-2">
+            <a class="btn btn-sm btn-outline-secondary" [routerLink]="['/jobs', job.job_id, 'edit']">Edit</a>
+            <button class="btn btn-sm btn-outline-danger" (click)="deleteJob(job.job_id!)">Delete</button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (jobs().length === 0) {
+    <p>No jobs posted yet.</p>
+  }
+</div>
